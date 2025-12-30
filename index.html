@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Leadership Institute International | Home</title>
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<header class="navbar">
+    <div class="container">
+        <h1 class="logo">Leadership Institute International</h1>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="register.html" class="btn btn-primary">Join Now</a>
+        </nav>
+    </div>
+</header>
+
+<section class="hero">
+    <div class="container">
+        <h2>Raising Tomorrow’s Leaders Today</h2>
+        <p>
+            A leadership Institute International dedicated to empowering school students
+            with confidence, values, and purpose.
+        </p> <br /> <br>
+        <a href="register.html" class="btn btn-primary">Become a Member</a>
+    </div>
+</section>
+
+<section class="section white">
+    <div class="container">
+        <h3>What We Do</h3>
+        <p>
+            We provide structured leadership programs, mentorship,
+            and practical activities designed to develop responsible
+            and confident young leaders. Our programs include leadership workshops,
+            peer mentoring, community service projects, public speaking training,
+            and team-building expeditions.
+        </p>
+        <br> <br>
+
+        <div class="features">
+            <article class="card">
+                <h4>Workshops</h4>
+                <p>Hands-on leadership workshops focused on communication and teamwork.</p>
+            </article> <br>
+            <article class="card">
+                <h4>Mentorship</h4>
+                <p>Pairing students with experienced mentors for guidance and growth.</p>
+            </article> <br>
+            <article class="card">
+                <h4>Community Projects</h4>
+                <p>Opportunities to lead service projects that make a real impact.</p>
+            </article> <br>
+        </div> <br>
+
+        <hr /> <br>
+
+        <h3>Gallery — Moments from Our Programs</h3>
+        <p>Click any image to enlarge and learn more about the activity.</p>
+
+        <div class="gallery" aria-label="Program gallery">
+            <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=800&q=60" alt="Students in workshop" data-caption="Team workshop: communication exercises"/>
+            <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=800&q=60" alt="Mentoring session" data-caption="Mentorship session with alumni"/>
+            <img src="https://images.unsplash.com/photo-1504681862295-0869a8b1f1c7?w=800&q=60" alt="Community project" data-caption="Community service project"/>
+            <img src="https://images.unsplash.com/photo-1503424886308-4f1f6f3b1a77?w=800&q=60" alt="Public speaking" data-caption="Public speaking workshop"/>
+        </div>
+
+        <div id="lightbox" class="lightbox" aria-hidden="true">
+            <button class="lightbox-close" aria-label="Close">×</button>
+            <button class="lightbox-prev" aria-label="Previous image">‹</button>
+            <button class="lightbox-next" aria-label="Next image">›</button>
+            <img class="lightbox-img" src="" alt="" />
+            <p class="lightbox-caption"></p>
+        </div>
+    </div>
+</section>
+
+<footer class="footer">
+    <p>&copy; 2025 Leadership Institute. All rights reserved.</p>
+</footer>
+
+<script>
+// Lightbox with prev/next navigation
+document.addEventListener('DOMContentLoaded', function () {
+    const galleryNodes = Array.from(document.querySelectorAll('.gallery img'));
+    const lightbox = document.getElementById('lightbox');
+    const lbImg = document.querySelector('.lightbox-img');
+    const lbCaption = document.querySelector('.lightbox-caption');
+    const lbClose = document.querySelector('.lightbox-close');
+    const lbPrev = document.querySelector('.lightbox-prev');
+    const lbNext = document.querySelector('.lightbox-next');
+    let currentIndex = -1;
+
+    function openByIndex(i) {
+        const img = galleryNodes[i];
+        if (!img) return;
+        currentIndex = i;
+        lbImg.src = img.src;
+        lbImg.alt = img.alt || '';
+        lbCaption.textContent = img.dataset.caption || '';
+        lightbox.classList.add('open');
+        lightbox.setAttribute('aria-hidden', 'false');
+        lbPrev.focus();
+    }
+
+    function closeLightbox() {
+        lightbox.classList.remove('open');
+        lightbox.setAttribute('aria-hidden', 'true');
+        lbImg.src = '';
+        currentIndex = -1;
+    }
+
+    function showPrev() {
+        if (currentIndex < 0) return;
+        const nextIndex = (currentIndex - 1 + galleryNodes.length) % galleryNodes.length;
+        openByIndex(nextIndex);
+    }
+
+    function showNext() {
+        if (currentIndex < 0) return;
+        const nextIndex = (currentIndex + 1) % galleryNodes.length;
+        openByIndex(nextIndex);
+    }
+
+    galleryNodes.forEach((img, idx) => {
+        img.tabIndex = 0;
+        img.addEventListener('click', () => openByIndex(idx));
+        img.addEventListener('keypress', (e) => { if (e.key === 'Enter') openByIndex(idx); });
+    });
+
+    lbClose.addEventListener('click', closeLightbox);
+    lbPrev.addEventListener('click', showPrev);
+    lbNext.addEventListener('click', showNext);
+
+    lightbox.addEventListener('click', (e) => { if (e.target === lightbox) closeLightbox(); });
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeLightbox();
+        if (e.key === 'ArrowLeft') showPrev();
+        if (e.key === 'ArrowRight') showNext();
+    });
+});
+</script>
+</body>
+</html>

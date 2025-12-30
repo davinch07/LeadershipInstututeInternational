@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Leadership Institute | Register</title>
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<header class="navbar">
+    <div class="container">
+        <h1 class="logo">Leadership Institute</h1>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="register.html" class="btn">Join</a>
+        </nav>
+    </div>
+</header>
+
+<section class="section">
+    <div class="container">
+        <h3>Membership Registration</h3>
+        <p>
+            Complete the form below to apply for membership.
+        </p>
+
+        <!-- Netlify-compatible form -->
+        <form name="membership" method="POST" data-netlify="true" class="form">
+            <input type="hidden" name="form-name" value="membership" />
+
+            <label>
+                Full Name
+                <input type="text" name="full_name" required />
+            </label>
+
+            <label>
+                Age
+                <input type="number" name="age" required />
+            </label>
+
+            <label>
+                School
+                <input type="text" name="school" required />
+            </label>
+
+            <label>
+                Grade / Form
+                <input type="text" name="grade" />
+            </label>
+
+            <label>
+                Parent / Guardian Name
+                <input type="text" name="guardian_name" required />
+            </label>
+
+            <label>
+                Parent / Guardian Phone
+                <input type="tel" name="guardian_phone" required />
+            </label>
+
+            <label>
+                Why do you want to join?
+                <textarea name="reason" rows="4"></textarea>
+            </label>
+
+            <button type="submit" class="btn btn-primary">
+                Submit Application
+            </button>
+        </form>
+    </div>
+</section>
+
+<footer class="footer">
+    <p>&copy; 2025 Leadership Institute. All rights reserved.</p>
+</footer>
+
+</body>
+</html>
