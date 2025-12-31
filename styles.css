@@ -321,3 +321,115 @@ body {
 
 
 
+/* ---------- Base Layout ---------- */
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: #f4f6f8;
+  color: #333;
+}
+
+.container {
+  width: 90%;
+  max-width: 1100px;
+  margin: auto;
+}
+
+/* ---------- Navbar ---------- */
+.navbar {
+  background: #0a2540;
+  color: #fff;
+  padding: 15px 0;
+}
+
+.navbar .logo {
+  margin: 0;
+  font-size: 1.4rem;
+}
+
+.navbar nav a {
+  color: #fff;
+  text-decoration: none;
+  margin-left: 15px;
+}
+
+.navbar nav a:hover {
+  text-decoration: underline;
+}
+
+/* ---------- Sections ---------- */
+.section {
+  padding: 60px 0;
+}
+
+/* ---------- Success Page ---------- */
+.success-section {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.success-card {
+  background: #fff;
+  padding: 50px 40px;
+  text-align: center;
+  border-radius: 10px;
+  max-width: 600px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+}
+
+.success-icon {
+  width: 70px;
+  height: 70px;
+  margin: 0 auto 20px;
+  background: #22c55e;
+  color: #fff;
+  font-size: 2.5rem;
+  font-weight: bold;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.success-card h2 {
+  margin-bottom: 15px;
+  color: #0a2540;
+}
+
+.success-card p {
+  line-height: 1.6;
+  margin-bottom: 15px;
+}
+
+.success-card .muted {
+  color: #666;
+  font-size: 0.95rem;
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-block;
+  padding: 12px 25px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.btn-primary {
+  background: #0a2540;
+  color: #fff;
+}
+
+.btn-primary:hover {
+  background: #143a66;
+}
+
+/* ---------- Footer ---------- */
+.footer {
+  background: #0a2540;
+  color: #fff;
+  text-align: center;
+  padding: 20px 0;
+  margin-top: 60px;
+}
