@@ -144,6 +144,21 @@ document.addEventListener('DOMContentLoaded', function () {
         if (e.key === 'ArrowRight') showNext();
     });
 });
+
+document.addEventListener("DOMContentLoaded", function () {
+    const navbar = document.querySelector(".navbar .container");
+    const nav = document.querySelector(".navbar nav");
+
+    const button = document.createElement("button");
+    button.className = "hamburger";
+    button.innerHTML = "☰";
+
+    button.addEventListener("click", function () {
+        nav.classList.toggle("active");
+    });
+
+    navbar.appendChild(button);
+});
 </script>
 </body>
 </html>
